@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aetheria - A premium, modern, and responsive image gallery featuring category filters, smooth animations, and an interactive light/dark mode lightbox.">
+    <title>Aetheria // Premium Creative Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glows for Premium Radial Lighting -->
+    <div class="bg-glow bg-glow-1" id="bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2" id="bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo" id="logo">
+                <span class="logo-accent">Æ</span>theria
+            </div>
+            
+            <!-- Category Filters -->
+            <nav class="filter-nav" role="tablist">
+                <button class="filter-btn active" data-filter="all" id="btn-filter-all" role="tab" aria-selected="true">All</button>
+                <button class="filter-btn" data-filter="nature" id="btn-filter-nature" role="tab" aria-selected="false">Nature</button>
+                <button class="filter-btn" data-filter="scifi" id="btn-filter-scifi" role="tab" aria-selected="false">Sci-Fi</button>
+                <button class="filter-btn" data-filter="abstract" id="btn-filter-abstract" role="tab" aria-selected="false">Abstract</button>
+            </nav>
+
+            <!-- Theme Toggle Button -->
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="gallery-section">
+            <div class="section-header">
+                <h1 class="gallery-title" id="main-title">Creative Vision</h1>
+                <p class="gallery-subtitle" id="main-subtitle">A curated collection of digital art, photography, and futuristic designs.</p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- JavaScript will inject cards here dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p id="footer-text">&copy; 2026 Aetheria. Designed for visual excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <!-- Close Button -->
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Navigation Buttons -->
+        <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous Image">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        
+        <button class="lightbox-next" id="lightbox-next" aria-label="Next Image">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <!-- Lightbox Content Container -->
+        <div class="lightbox-content" id="lightbox-content">
+            <div class="lightbox-image-wrapper">
+                <!-- Loader Spinner -->
+                <div class="lightbox-loader" id="lightbox-loader">
+                    <div class="spinner"></div>
+                </div>
+                <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            </div>
+            
+            <!-- Caption Details -->
+            <div class="lightbox-caption" id="lightbox-caption">
+                <div class="caption-header">
+                    <span class="caption-category" id="lightbox-category">Category</span>
+                    <span class="caption-counter" id="lightbox-counter">1 of 6</span>
+                </div>
+                <h2 class="caption-title" id="lightbox-title">Image Title</h2>
+                <p class="caption-desc" id="lightbox-desc">Detailed description of the image content.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script src="script.js" defer></script>
+</body>
+</html>
